@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="generator" content="Hugo {{ hugo.Version }}">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"/>
+
+  <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+  <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}"/>
+
+  <!-- Font preloads (optional) -->
+  <link rel="preload" href="/fonts/nunito-v25-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/oswald-v49-latin-700.woff2"    as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/nunito-v25-latin-700.woff2"    as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/nunito-v25-latin-800.woff2"    as="font" type="font/woff2" crossorigin>
+
+  <!-- CSS via Hugo Pipes -->
+{{ $raw := resources.Get "css/styles.css" }}
+{{ $css := $raw | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" media="all">
+
+
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}">
+  <meta property="og:locale" content="en"><meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+
+  <!-- Bluesky embed (optional) -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bsky-embed/dist/bsky-embed.es.js" async></script>
+
+  <!-- Extra CSS (optional) -->
+  <link rel="stylesheet" href="/css/custom.css">
+  <style>
+    @media not screen and (min-width: 515px) and (max-height: 615px) {
+      :target { scroll-margin-top: 80px; }
+      @media (min-width: 1000px) { :target { scroll-margin-top: 100px; } }
+    }
+  </style>
+</head>
+<body class="page {{ .Type }} {{ if .IsHome }}page-home{{ end }}">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  {{ partial "header.html" . }}
+
+  <section id="content" class="container wrap">
+    <div class="content">
+      {{ block "main" . }}{{ end }}
+    </div>
+  </section>
+
+  {{ partial "footer.html" . }}
+
+  {{ $js := resources.Get "js/scripts.js" | minify | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}"></script>
+  {{ with resources.Get "js/custom.js" }}
+    {{ $cjs := . | minify | fingerprint }}
+    <script defer src="{{ $cjs.RelPermalink }}"></script>
+  {{ end }}
+</body>
+</html>

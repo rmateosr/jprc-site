@@ -1,0 +1,150 @@
+baseURL = "https://example.org/"
+languageCode = "en"
+title = "Japanese Pangenome Reference Consortium"
+enableRobotsTXT = true
+
+[params]
+  bluesky_username = "jprc.bsky.social"   # ← set your handle (placeholder)
+  data_explorer_url = "https://data.jprc.org/"  # ← if you’ll have one; otherwise remove
+
+[outputs]
+  home = ["HTML"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[menu]
+
+  # About bucket
+  [[menu.main]]
+    name = "About"
+    url = "#"
+    identifier = "about"
+    weight = 10
+  [[menu.main]]
+    parent = "about"
+    name = "Working Groups"
+    url = "/working-groups/"
+    weight = 1
+  [[menu.main]]
+    parent = "about"
+    name = "Release Timeline"
+    url = "/release-timeline/"
+    weight = 2
+  [[menu.main]]
+    parent = "about"
+    name = "Funding"
+    url = "/funding/"
+    weight = 3
+  [[menu.main]]
+    parent = "about"
+    name = "External Scientific Consultants"
+    url = "/external-scientific-consultants/"
+    weight = 4
+  [[menu.main]]
+    parent = "about"
+    name = "Associate Members"
+    url = "/associate-members/"
+    weight = 5
+  [[menu.main]]
+    parent = "about"
+    name = "Partners"
+    url = "/partners/"
+    weight = 6
+  [[menu.main]]
+    parent = "about"
+    name = "Code of Conduct"
+    url = "/code-of-conduct/"
+    weight = 7
+  [[menu.main]]
+    parent = "about"
+    name = "Steering Committee"
+    url = "/steering-committee/"
+    weight = 8
+
+  # Resources bucket
+  [[menu.main]]
+    name = "Resources"
+    url = "#"
+    identifier = "resources"
+    weight = 20
+  [[menu.main]]
+    parent = "resources"
+    name = "Definitions"
+    url = "/definitions/"
+    weight = 1
+  [[menu.main]]
+    parent = "resources"
+    name = "Data"
+    url = "/data/"
+    weight = 2
+  [[menu.main]]
+    parent = "resources"
+    name = "Samples"
+    url = "/samples/"
+    weight = 3
+  [[menu.main]]
+    parent = "resources"
+    name = "Technology"
+    url = "/technology/"
+    weight = 4
+  [[menu.main]]
+    parent = "resources"
+    name = "Publications"
+    url = "/publications/"
+    weight = 5
+  [[menu.main]]
+    parent = "resources"
+    name = "Consent"
+    url = "/consent/"
+    weight = 6
+  [[menu.main]]
+    parent = "resources"
+    name = "Publication Policy"
+    url = "/publication-policy/"
+    weight = 7
+  [[menu.main]]
+    parent = "resources"
+    name = "Participant Portal"
+    url = "https://participant.jprc.org/"  # ← if external exists
+    weight = 8
+    params.childExternal = true
+
+  # ELSI bucket
+  [[menu.main]]
+    name = "ELSI"
+    url = "#"
+    identifier = "elsi"
+    weight = 30
+  [[menu.main]]
+    parent = "elsi"
+    name = "Embedded ELSI"
+    url = "/embedded-elsi/"
+    weight = 1
+  [[menu.main]]
+    parent = "elsi"
+    name = "ELSI Team"
+    url = "/elsi-team/"
+    weight = 2
+  [[menu.main]]
+    parent = "elsi"
+    name = "Data Use"
+    url = "/data-use/"
+    weight = 3
+  [[menu.main]]
+    parent = "elsi"
+    name = "Population Descriptors"
+    url = "/population-descriptors/"
+    weight = 4
+  [[menu.main]]
+    parent = "elsi"
+    name = "Sample Use"
+    url = "/sample-use/"
+    weight = 5
+
+  # Contact
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 40

@@ -1,0 +1,100 @@
+{{ define "main" }}
+<style>
+  /* Reset margins/padding for full-width sections */
+  body, html {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Full-width intro section */
+  .hero {
+    background-color: #550000;
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: 1.3rem;
+    max-width: 900px;
+    margin: 0 auto 2rem auto;
+  }
+  .hero .btn {
+    background: white;
+    color: #550000;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 0 0.5rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .hero .btn:hover {
+    background: #e2e2e2;
+  }
+
+  /* Full-width section container */
+  .section {
+    padding: 3rem 2rem;
+    width: 100%;
+  }
+
+  /* What's New box */
+  .news-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: white;
+    margin-bottom: 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .news-card h3 {
+    margin-top: 0;
+    color: #550000;
+  }
+
+  /* Collaboration Map full-width style */
+  .map {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .map img {
+    max-width: 100%;
+    height: auto;
+  }
+</style>
+
+<!-- Hero Section -->
+<div class="hero">
+  <h1>Japanese Pangenomic Reference Consortium</h1>
+  <p>Building a comprehensive Japanese pangenome reference and tools that represent the genomic diversity of Japan.</p>
+  <a href="#" class="btn">Data Explorer</a>
+  <a href="/news" class="btn">What’s New</a>
+</div>
+
+<!-- What's New -->
+<div class="section">
+  <h2 style="text-align:center;">What’s New</h2>
+  {{ range first 1 (where .Site.RegularPages "Section" "news") }}
+  <div class="news-card">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <small>{{ .Date.Format "January 2, 2006" }}</small>
+    <p>{{ .Summary }}</p>
+  </div>
+  {{ else }}
+  <p style="text-align:center;">No news yet — check back soon.</p>
+  {{ end }}
+</div>
+
+<!-- Collaboration Map -->
+<div class="section map" style="background:#f9f9f9;">
+  <h2>Collaboration Map</h2>
+  <img src="https://via.placeholder.com/1600x700.png?text=Map+Placeholder" alt="Collaboration Map">
+</div>
+{{ end }}

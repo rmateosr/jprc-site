@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1 class="intro" style="text-align:center;margin:auto;text-transform:none;font-size:3rem;padding:1.8rem 0;">
+  {{ .Site.Title }}
+</h1>
+
+<p>Welcome to the Japanese Pangenome Reference Consortium.</p>
+
+<h3>What’s new?</h3>
+<ul>
+  {{ range first 5 ( where .Site.RegularPages "Type" "news" | sort "Date" "desc" ) }}
+    <li>{{ .Date.Format "Jan 2, 2006" }}: {{ .Title }} — <a href="{{ .RelPermalink }}">Read more</a></li>
+  {{ else }}
+    <li>{{ now.Format "Jan 2, 2006" }}: Site launched.</li>
+  {{ end }}
+</ul>
+{{ end }}

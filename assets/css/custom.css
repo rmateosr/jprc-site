@@ -1,0 +1,16 @@
+:root{
+  --jprc-maroon:#550000;
+}
+a{ color: var(--jprc-maroon); }
+a:hover{ text-decoration: underline; }
+
+/* Buttons (PaperMod) */
+.btn, .post-content .btn {
+  background: var(--jprc-maroon);
+  color:#fff;
+  border-radius:8px;
+}
+.btn:hover { background:#3E0000; }
+
+/* Optional: footer/social spacing like HPRC */
+.footer { padding-top:2rem; }

@@ -1,0 +1,34 @@
+<footer class="footer">
+  <div class="container wrap">
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem">
+      {{ range $bucket := slice "About" "Resources" "ELSI" }}
+        <div class="column">
+          <p class="top-menu-item">{{ $bucket }}</p>
+          <ul>
+            {{ $id := lower $bucket }}
+            {{ with index (where $.Site.Menus.main "Identifier" $id) 0 }}
+              {{ range .Children }}
+                <li class="menu-item"><a class="menu-link" href="{{ .URL }}">{{ .Name }}</a></li>
+              {{ end }}
+            {{ end }}
+          </ul>
+        </div>
+      {{ end }}
+      <div class="column">
+        <p class="top-menu-item">&nbsp;</p>
+        <ul><li class="menu-item"><a class="menu-link" href="/contact/">Contact</a></li></ul>
+      </div>
+    </div>
+
+    <div class="footer__logo-social-wrapper" style="display:flex;align-items:center;gap:1rem;margin-top:1rem">
+      <a class="logo-link" href="/"><img class="logo" width="150" height="40" src="/images/logo/logo.png" alt="{{ .Site.Title }}"></a>
+      <ul class="social-links" style="display:flex;gap:.75rem;list-style:none;margin:0;padding:0">
+        <li><a href="https://bsky.app/profile/jprc.bsky.social" target="_blank" rel="noopener"><img width="31" height="31" src="/img/social-icons/bluesky.svg" alt="Bluesky"></a></li>
+        <li><a href="https://www.facebook.com/jprc" target="_blank" rel="noopener"><img width="31" height="31" src="/img/social-icons/facebook.svg" alt="Facebook"></a></li>
+        <li><a href="https://www.instagram.com/jprc" target="_blank" rel="noopener"><img width="31" height="31" src="/img/social-icons/instagram.svg" alt="Instagram"></a></li>
+        <li><a href="https://www.linkedin.com/company/jprc" target="_blank" rel="noopener"><img width="31" height="31" src="/img/social-icons/linkedin.svg" alt="LinkedIn"></a></li>
+        <li><a href="https://x.com/JPRC" target="_blank" rel="noopener"><img width="31" height="31" src="/img/social-icons/x.svg" alt="X"></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

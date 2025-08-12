@@ -1,0 +1,1 @@
+document.querySelector(".hamburger")?.addEventListener("click",()=>{document.querySelector(".main-menu")?.classList.toggle("open")}),document.querySelectorAll(".menu-item-has-children").forEach(e=>{e.addEventListener("mouseenter",()=>e.classList.add("open")),e.addEventListener("mouseleave",()=>e.classList.remove("open"))})

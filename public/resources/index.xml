@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Resources on Japanese Pangenome Reference Consortium</title>
+    <link>http://localhost:1313/resources/</link>
+    <description>Recent content in Resources on Japanese Pangenome Reference Consortium</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 12 Aug 2025 12:46:10 +0900</lastBuildDate>
+    <atom:link href="http://localhost:1313/resources/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Consent</title>
+      <link>http://localhost:1313/resources/consent/</link>
+      <pubDate>Tue, 12 Aug 2025 12:46:10 +0900</pubDate>
+      <guid>http://localhost:1313/resources/consent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Publication Policy</title>
+      <link>http://localhost:1313/resources/publication-policy/</link>
+      <pubDate>Tue, 12 Aug 2025 12:46:10 +0900</pubDate>
+      <guid>http://localhost:1313/resources/publication-policy/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Publications</title>
+      <link>http://localhost:1313/resources/publications/</link>
+      <pubDate>Tue, 12 Aug 2025 12:46:09 +0900</pubDate>
+      <guid>http://localhost:1313/resources/publications/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Technology</title>
+      <link>http://localhost:1313/resources/technology/</link>
+      <pubDate>Tue, 12 Aug 2025 12:44:44 +0900</pubDate>
+      <guid>http://localhost:1313/resources/technology/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Samples</title>
+      <link>http://localhost:1313/resources/samples/</link>
+      <pubDate>Tue, 12 Aug 2025 12:42:13 +0900</pubDate>
+      <guid>http://localhost:1313/resources/samples/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Data</title>
+      <link>http://localhost:1313/resources/data/</link>
+      <pubDate>Tue, 12 Aug 2025 12:42:12 +0900</pubDate>
+      <guid>http://localhost:1313/resources/data/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Definitions</title>
+      <link>http://localhost:1313/resources/definitions/</link>
+      <pubDate>Tue, 12 Aug 2025 12:41:57 +0900</pubDate>
+      <guid>http://localhost:1313/resources/definitions/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>
